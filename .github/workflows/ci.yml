@@ -1,0 +1,9 @@
+name: Kontrollera projektfiler
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kontrollera att index.html finns
+        run: test -f index.html
