@@ -7,6 +7,11 @@ let treatments = [
     { id: 5, name: "Skäggtrimning", price: 250, duration: 15 }
 ];
 
+let customers = [
+    { id: 1, name: "Anna Andersson", phone: "070-111 22 33", email: "anna.a@exempel.se" },
+    { id: 2, name: "Anna Andersson", phone: "073-999 88 77", email: "anna.ny@exempel.se" }
+];
+
 let bookings = [];
 
 // --- HJÄLPFUNKTION FÖR MEDDELANDEN ---
@@ -15,6 +20,76 @@ function showMessage(elementId, text, type) {
     el.textContent = text;
     el.className = `msg ${type}`;
 }
+
+// ==========================================
+// MVP 3: HANTERA KUNDER
+// ==========================================
+function renderCustomers(searchTerm = "") {
+    const list = document.getElementById("customer-list");
+    const select = document.getElementById("booking-customer");
+    const query = searchTerm.toLowerCase().trim();
+
+    // 1. Uppdatera dropdown-menyn i bokningsformuläret (alla registrerade kunder)
+    select.innerHTML = "";
+    if (customers.length === 0) {
+        select.innerHTML = '<option value="">Inga kunder registrerade</option>';
+    } else {
+        customers.forEach(c => {
+            const option = document.createElement("option");
+            option.value = c.id;
+            option.textContent = `${c.name} (${c.phone})`;
+            select.appendChild(option);
+        });
+    }
+
+    // 2. Filtrera och visa den sökbara kundlistan
+    list.innerHTML = "";
+    const filtered = customers.filter(c =>
+        c.name.toLowerCase().includes(query) ||
+        c.phone.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+        list.innerHTML = '<p class="empty">Inga matchande kunder hittades.</p>';
+        return;
+    }
+
+    filtered.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+            <div>
+                <strong>${c.name}</strong>
+                <div class="item-meta">${c.phone} &bull; ${c.email}</div>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+
+document.getElementById("customer-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const email = document.getElementById("customer-email").value.trim();
+
+    customers.push({
+        id: Date.now(),
+        name,
+        phone,
+        email
+    });
+
+    showMessage("customer-msg", "Ny kund har registrerats!", "success");
+    this.reset();
+    document.getElementById("customer-search").value = "";
+    renderCustomers();
+});
+
+document.getElementById("customer-search").addEventListener("input", function(e) {
+    renderCustomers(e.target.value);
+});
 
 // ==========================================
 // MVP 2: HANTERA BEHANDLINGAR
@@ -32,7 +107,6 @@ function renderTreatments() {
     }
 
     treatments.forEach(t => {
-        // 1. Lägg till i listan under behandlingar
         const div = document.createElement("div");
         div.className = "item";
         div.innerHTML = `
@@ -47,7 +121,6 @@ function renderTreatments() {
         `;
         list.appendChild(div);
 
-        // 2. Koppla till dropdown-menyn i bokningsformuläret (MVP 1)
         const option = document.createElement("option");
         option.value = t.id;
         option.textContent = `${t.name} (${t.duration} min - ${t.price} kr)`;
@@ -64,14 +137,12 @@ document.getElementById("treatment-form").addEventListener("submit", function(e)
     const duration = Number(document.getElementById("treatment-duration").value);
 
     if (idInput) {
-        // Uppdatera befintlig
         const treatment = treatments.find(t => t.id === Number(idInput));
         treatment.name = name;
         treatment.price = price;
         treatment.duration = duration;
         showMessage("treatment-msg", "Behandlingen har uppdaterats!", "success");
     } else {
-        // Skapa ny
         treatments.push({ id: Date.now(), name, price, duration });
         showMessage("treatment-msg", "Ny behandling sparad!", "success");
     }
@@ -127,7 +198,7 @@ function renderBookings() {
         div.className = "item";
         div.innerHTML = `
             <div>
-                <strong>${b.customer}</strong> &ndash; ${b.treatmentName}
+                <strong>${b.customerName}</strong> &ndash; ${b.treatmentName}
                 <div class="item-meta">Frisör: ${b.hairdresser} &bull; ${b.date} kl. ${startStr}–${endStr}</div>
             </div>
             <span class="item-meta"><strong>Upptagen</strong></span>
@@ -139,13 +210,20 @@ function renderBookings() {
 document.getElementById("booking-form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const customer = document.getElementById("booking-customer").value.trim();
+    const customerId = Number(document.getElementById("booking-customer").value);
     const hairdresser = document.getElementById("booking-hairdresser").value;
     const treatmentId = Number(document.getElementById("booking-treatment").value);
     const date = document.getElementById("booking-date").value;
     const time = document.getElementById("booking-time").value;
 
+    const customer = customers.find(c => c.id === customerId);
     const treatment = treatments.find(t => t.id === treatmentId);
+
+    if (!customer) {
+        showMessage("booking-msg", "Välj en registrerad kund.", "error");
+        return;
+    }
+
     if (!treatment) {
         showMessage("booking-msg", "Välj en giltig behandling.", "error");
         return;
@@ -166,7 +244,7 @@ document.getElementById("booking-form").addEventListener("submit", function(e) {
 
     bookings.push({
         id: Date.now(),
-        customer,
+        customerName: `${customer.name} (${customer.phone})`,
         hairdresser,
         treatmentName: treatment.name,
         date,
@@ -175,10 +253,10 @@ document.getElementById("booking-form").addEventListener("submit", function(e) {
     });
 
     showMessage("booking-msg", "Bokningen har sparats!", "success");
-    document.getElementById("booking-customer").value = "";
     renderBookings();
 });
 
 // Initiera sidan
+renderCustomers();
 renderTreatments();
 renderBookings();
