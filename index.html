@@ -10,7 +10,7 @@
     <div class="container">
         <header>
             <h1>Hårresande AB</h1>
-            <p class="subtitle">Bokning och behandlingshantering (MVP 1 &amp; 2)</p>
+            <p class="subtitle">Bokning, behandlingar och kundregister (MVP 1, 2 &amp; 3)</p>
         </header>
 
         <!-- MVP 1: Bokningar -->
@@ -20,7 +20,7 @@
                 <form id="booking-form">
                     <label>
                         Kund
-                        <input type="text" id="booking-customer" placeholder="t.ex. Anna Andersson" required>
+                        <select id="booking-customer" required></select>
                     </label>
 
                     <label>
@@ -57,6 +57,38 @@
             <section class="card">
                 <h2>Bokningslista</h2>
                 <div id="booking-list" class="list"></div>
+            </section>
+        </div>
+
+        <!-- MVP 3: Kunder -->
+        <div class="grid">
+            <section class="card">
+                <h2>Registrera kund</h2>
+                <form id="customer-form">
+                    <label>
+                        Namn
+                        <input type="text" id="customer-name" placeholder="t.ex. Anna Andersson" required>
+                    </label>
+
+                    <label>
+                        Telefon
+                        <input type="tel" id="customer-phone" placeholder="t.ex. 070-123 45 67" required>
+                    </label>
+
+                    <label>
+                        E-post
+                        <input type="email" id="customer-email" placeholder="t.ex. anna@exempel.se" required>
+                    </label>
+
+                    <div id="customer-msg" class="msg"></div>
+                    <button type="submit" class="btn-primary">Spara kund</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Kundregister</h2>
+                <input type="search" id="customer-search" placeholder="Sök på namn eller telefon..." style="width: 100%; margin-bottom: 12px;">
+                <div id="customer-list" class="list"></div>
             </section>
         </div>
 

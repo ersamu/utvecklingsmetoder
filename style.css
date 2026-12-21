@@ -88,6 +88,11 @@ input, select, button {
         border-color: var(--primary);
     }
 
+#customer-search {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
 .row {
     display: flex;
     gap: 8px;
