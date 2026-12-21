@@ -7,80 +7,80 @@
 </head>
 <body>
 
-    <h1>Hårresande AB</h1>
-    <h2>Skapa bokning</h2>
-
-    <form id="bookingForm">
-
-        <label>Kund</label>
-        <input type="text" id="customer" required>
-
-        <label>Frisör</label>
-        <select id="hairdresser">
-            <option>Britt Marie</option>
-            <option>Ronny</option>
-            <option>Kim</option>
-            <option>Laila</option>
-        </select>
-
-        <label>Behandling</label>
-        <select id="treatment">
-            <option>Klippning</option>
-            <option>Färgning</option>
-            <option>Permanent</option>
-            <option>Skäggtrimning</option>
-        </select>
-
-        <label>Datum</label>
-        <input type="date" id="date" required>
-
-        <label>Tid</label>
-        <input type="time" id="time" required>
-
-        <button type="submit">Spara bokning</button>
-
-        <p id="message"></p>
-
-    </form>
-
-    <h2>Bokningslista</h2>
-
-    <ul id="bookingList"></ul>
-
     <div class="container">
         <header>
-            <h1>Behandlingar &amp; Bokning (MVP 1)</h1>
-            <p class="subtitle">Lägg till, redigera och ta bort behandlingar – välj dem direkt i bokningsformuläret med automatisk sluttid.</p>
+            <h1>Hårresande AB</h1>
+            <p class="subtitle">Bokning och behandlingshantering (MVP 1 &amp; 2)</p>
         </header>
 
+        <!-- MVP 1: Bokningar -->
+        <div class="grid">
+            <section class="card">
+                <h2>Skapa bokning</h2>
+                <form id="booking-form">
+                    <label>
+                        Kund
+                        <input type="text" id="booking-customer" placeholder="t.ex. Anna Andersson" required>
+                    </label>
+
+                    <label>
+                        Frisör
+                        <select id="booking-hairdresser">
+                            <option>Britt-Marie</option>
+                            <option>Ronny</option>
+                            <option>Kim</option>
+                            <option>Laila</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Behandling
+                        <select id="booking-treatment" required></select>
+                    </label>
+
+                    <div class="row">
+                        <label style="flex: 1;">
+                            Datum
+                            <input type="date" id="booking-date" required>
+                        </label>
+                        <label style="flex: 1;">
+                            Starttid
+                            <input type="time" id="booking-time" required>
+                        </label>
+                    </div>
+
+                    <div id="booking-msg" class="msg"></div>
+                    <button type="submit" class="btn-primary">Spara bokning</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Bokningslista</h2>
+                <div id="booking-list" class="list"></div>
+            </section>
+        </div>
+
+        <!-- MVP 2: Behandlingar -->
         <div class="grid">
             <section class="card">
                 <h2 id="treatment-form-title">Lägg till behandling</h2>
-                <form id="treatment-form" novalidate>
-                    <input type="hidden" id="treatment-id" />
+                <form id="treatment-form">
+                    <input type="hidden" id="treatment-id">
 
                     <label>
                         Namn
-                        <input type="text" id="treatment-name" placeholder="t.ex. Klippning" required />
+                        <input type="text" id="treatment-name" placeholder="t.ex. Slingor" required>
                     </label>
 
                     <label>
                         Pris (kr)
-                        <input type="number" id="treatment-price" min="0" step="1" placeholder="t.ex. 450" required />
+                        <input type="number" id="treatment-price" min="0" step="1" placeholder="t.ex. 850" required>
                     </label>
 
                     <label>
                         Tidsåtgång (minuter)
-                        <input type="number" id="treatment-duration" min="5" step="5" value="30" required />
+                        <input type="number" id="treatment-duration" min="5" step="5" value="30" required>
                     </label>
-
-                    <div class="row quick-durations">
-                        <span class="item-meta">Snabbval:</span>
-                        <button type="button" data-duration="15">15 min</button>
-                        <button type="button" data-duration="30">30 min</button>
-                        <button type="button" data-duration="45">45 min</button>
-                        <button type="button" data-duration="60">60 min</button>
-                    </div>
 
                     <div id="treatment-msg" class="msg"></div>
 
@@ -96,46 +96,8 @@
                 <div id="treatment-list" class="list"></div>
             </section>
         </div>
-
-        <div class="grid">
-            <section class="card">
-                <h2>Ny bokning</h2>
-                <form id="booking-form" novalidate>
-                    <label>
-                        Kundnamn
-                        <input type="text" id="booking-customer" placeholder="t.ex. Anna Andersson" required />
-                    </label>
-
-                    <label>
-                        Behandling
-                        <select id="booking-treatment" required></select>
-                    </label>
-
-                    <label>
-                        Starttid
-                        <input type="datetime-local" id="booking-start" required />
-                    </label>
-
-                    <div class="preview" id="booking-preview">
-                        Välj en behandling och starttid för att se beräknad sluttid.
-                    </div>
-
-                    <div id="booking-msg" class="msg"></div>
-
-                    <button type="submit" class="btn-primary">Boka tid</button>
-                </form>
-            </section>
-
-            <section class="card">
-                <h2>Kommande bokningar</h2>
-                <div id="booking-list" class="list"></div>
-            </section>
-        </div>
     </div>
 
     <script src="script.js"></script>
-
-
 </body>
 </html>
-
